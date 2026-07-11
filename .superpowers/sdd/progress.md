@@ -15,3 +15,4 @@
 | Task 9 | complete | d5a8048 | review passed |
 | Task 10 | complete | 99c1197 | review passed |
 | Task 11 | complete | 7fa937f | review passed |
+| Task 12 | complete | dc6841e | DONE_WITH_CONCERNS (env: Wails/GCC unavailable) |
