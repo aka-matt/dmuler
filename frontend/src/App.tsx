@@ -20,8 +20,11 @@ function App() {
     setIsAnalyzing(true);
     try {
       // Call Wails backend
-      const result = await window.go.main.App.AnalyzeProject(path);
-      setFindings(result);
+      const wails = (window as any).go?.main?.App;
+      if (wails?.AnalyzeProject) {
+        const result = await wails.AnalyzeProject(path) as Finding[];
+        setFindings(result);
+      }
     } catch (err) {
       console.error('Analysis failed:', err);
     } finally {

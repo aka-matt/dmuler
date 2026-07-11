@@ -13,3 +13,5 @@
 | Task 7 | complete | 7963d9d | review passed (embed path minor deviation) |
 | Task 8 | complete | a1fa677 | review passed |
 | Task 9 | complete | d5a8048 | review passed |
+| Task 10 | complete | 99c1197 | review passed |
+| Task 11 | complete | 7fa937f | review passed |
