@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import { ActionBar } from './components/ActionBar';
 import { ResultsPanel } from './components/ResultsPanel';
+
+type Theme = 'light' | 'dark' | 'system';
 
 interface Finding {
   severity: 'error' | 'warning' | 'suggestion';
@@ -12,10 +14,24 @@ interface Finding {
 }
 
 function App() {
-  const [theme, setTheme] = useState<'light' | 'dark' | 'system'>('system');
+  const [theme, setTheme] = useState<Theme>(() => {
+    return (localStorage.getItem('dmuler-theme') as Theme) || 'system';
+  });
   const [findings, setFindings] = useState<Finding[]>([]);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [lastPath, setLastPath] = useState<string>('');
+
+  // Apply theme class to document
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'system') {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      root.classList.toggle('dark', prefersDark);
+    } else {
+      root.classList.toggle('dark', theme === 'dark');
+    }
+    localStorage.setItem('dmuler-theme', theme);
+  }, [theme]);
 
   const handleAnalyze = async (path: string) => {
     setIsAnalyzing(true);
