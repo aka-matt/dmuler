@@ -1,9 +1,8 @@
-import { useState } from 'react';
-
 interface ActionBarProps {
   onAnalyze: (path: string) => void;
   onRescan: () => void;
   isAnalyzing: boolean;
+  lastPath: string;
 }
 
 // Wails type definition
@@ -22,15 +21,12 @@ declare global {
   }
 }
 
-export function ActionBar({ onAnalyze, onRescan, isAnalyzing }: ActionBarProps) {
-  const [lastPath, setLastPath] = useState<string>('');
-
+export function ActionBar({ onAnalyze, onRescan, isAnalyzing, lastPath }: ActionBarProps) {
   const handleOpenFolder = async () => {
     // Use window.go to call Wails backend
     if (window.go) {
       const path = await window.go.main.App.SelectDirectory();
       if (path) {
-        setLastPath(path);
         onAnalyze(path);
       }
     }

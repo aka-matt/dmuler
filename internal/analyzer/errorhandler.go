@@ -50,6 +50,7 @@ func (c *ErrorHandlerChecker) Check(project models.Project) []models.Finding {
 						Line:     flowStart + 1,
 					})
 					flowStart = i
+					flowEnd = -1 // Reset flowEnd when transitioning to a new flow
 					if newFlowMatches != nil {
 						flowName = newFlowMatches[1]
 					}

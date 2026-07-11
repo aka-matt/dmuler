@@ -15,12 +15,12 @@ func (c *SensitiveInfoChecker) Check(project models.Project) []models.Finding {
 	var findings []models.Finding
 
 	sensitivePatterns := []string{
-		`password`,
-		`secret`,
-		`api[_-]?key`,
-		`token`,
-		`credential`,
-		`private[_-]?key`,
+		`\bpassword\b`,
+		`\bsecret\b`,
+		`\bapi[_-]?key\b`,
+		`\btoken\b`,
+		`\bcredential\b`,
+		`\bprivate[_-]?key\b`,
 	}
 
 	loggerPattern := regexp.MustCompile(`<logger[^>]*message="([^"]+)"`)

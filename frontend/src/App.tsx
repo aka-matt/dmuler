@@ -15,9 +15,11 @@ function App() {
   const [theme, setTheme] = useState<'light' | 'dark' | 'system'>('system');
   const [findings, setFindings] = useState<Finding[]>([]);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [lastPath, setLastPath] = useState<string>('');
 
   const handleAnalyze = async (path: string) => {
     setIsAnalyzing(true);
+    setLastPath(path); // Store the path for rescan
     try {
       // Call Wails backend
       const wails = (window as any).go?.main?.App;
@@ -35,7 +37,7 @@ function App() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 transition-colors">
       <Header theme={theme} onThemeChange={setTheme} />
-      <ActionBar onAnalyze={handleAnalyze} onRescan={() => findings.length > 0 && handleAnalyze(findings[0]?.file.split('/').slice(0, -1).join('/'))} isAnalyzing={isAnalyzing} />
+      <ActionBar onAnalyze={handleAnalyze} onRescan={() => lastPath && handleAnalyze(lastPath)} isAnalyzing={isAnalyzing} lastPath={lastPath} />
       <main className="h-[calc(100vh-8rem)] overflow-auto">
         <ResultsPanel findings={findings} isLoading={isAnalyzing} />
       </main>
