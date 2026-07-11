@@ -1,3 +1,24 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-secondary: rgba(255, 255, 255, 0.7);
+  --accent: #0078D4;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+}
+
+.dark {
+  --bg-primary: #1e1e1e;
+  --bg-secondary: rgba(30, 30, 30, 0.7);
+  --accent: #60CDFF;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
